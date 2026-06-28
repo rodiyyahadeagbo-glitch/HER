@@ -29,7 +29,7 @@ export async function connectToWhatsApp() {
             
             if (shouldReconnect) {
                 connectToWhatsApp();
-            }
+            } 
         } else if (connection === 'open') {
             console.log('🚀 Lumira WhatsApp Bot is online and ready! ✅');
             initScheduler(sock); // Start the reminder scheduler after successful connection
@@ -48,7 +48,7 @@ export async function connectToWhatsApp() {
 
         if (messageText) {
             console.log(`📩 Message stream incoming from [${senderNumber}]`);
-            await handleIncomingMessage(sock, senderNumber, messageText);
+            await handleIncomingMessage(sock, senderNumber, msg);
         }
     });
 
