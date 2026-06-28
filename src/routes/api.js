@@ -3,17 +3,22 @@ import { supabase } from '../db/supabase.js';
 
 const router = express.Router();
 
-// 1. GET /api/sales?phone=xxx — Get all sales for a specific trader
+// 1. GET /api/sales — Get all sales (filtered by phone if provided)
 router.get('/sales', async (req, res) => {
     const { phone } = req.query;
-    if (!phone) return res.status(400).json({ error: 'Phone number parameter is required' });
 
     try {
-        const { data, error } = await supabase
+        let query = supabase
             .from('sales')
             .select('*')
-            .eq('trader_phone', phone)
             .order('timestamp', { ascending: false });
+
+        // If phone is provided, add the filter. If not, skip it!
+        if (phone) {
+            query = query.eq('trader_phone', phone);
+        }
+
+        const { data, error } = await query;
 
         if (error) throw error;
         return res.json(data);
@@ -22,16 +27,20 @@ router.get('/sales', async (req, res) => {
     }
 });
 
-// 2. GET /api/inventory?phone=xxx — Get current stock
+// 2. GET /api/inventory — Get current stock (filtered by phone if provided)
 router.get('/inventory', async (req, res) => {
     const { phone } = req.query;
-    if (!phone) return res.status(400).json({ error: 'Phone number parameter is required' });
 
     try {
-        const { data, error } = await supabase
+        let query = supabase
             .from('inventory')
-            .select('*')
-            .eq('trader_phone', phone);
+            .select('*');
+
+        if (phone) {
+            query = query.eq('trader_phone', phone);
+        }
+
+        const { data, error } = await query;
 
         if (error) throw error;
         return res.json(data);
@@ -40,17 +49,21 @@ router.get('/inventory', async (req, res) => {
     }
 });
 
-// 3. GET /api/alerts?phone=xxx — Get all payment verifications
+// 3. GET /api/alerts — Get all payment verifications (filtered by phone if provided)
 router.get('/alerts', async (req, res) => {
     const { phone } = req.query;
-    if (!phone) return res.status(400).json({ error: 'Phone number parameter is required' });
 
     try {
-        const { data, error } = await supabase
+        let query = supabase
             .from('alerts')
             .select('*')
-            .eq('trader_phone', phone)
             .order('timestamp', { ascending: false });
+
+        if (phone) {
+            query = query.eq('trader_phone', phone);
+        }
+
+        const { data, error } = await query;
 
         if (error) throw error;
         return res.json(data);

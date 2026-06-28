@@ -38,7 +38,7 @@ export async function connectToWhatsApp() {
 
     sock.ev.on('creds.update', saveCreds);
 
-    // Direct all incoming streams to your structured message handler file
+    // Direct all incoming streams to structured message handler file
     sock.ev.on('messages.upsert', async (m) => {
         const msg = m.messages[0];
         if (!msg.message || msg.key.fromMe) return;
