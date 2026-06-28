@@ -15,7 +15,7 @@ export async function verifyAlertWithAI(textContent) {
     try {
         console.log(` [AI SERVICE]: Routing text to /verify-alert...`);
         const response = await axios.post(`${AI_SERVICE_URL}/verify-alert`, {
-            text: textContent
+            alert_text: textContent
         });
         return response.data; // This returns whatever JSON our AI engineer structured
     } catch (error) {
@@ -33,7 +33,7 @@ export async function parseSaleWithAI(textContent) {
     try {
         console.log(` [AI SERVICE]: Routing text to /parse-sale...`);
         const response = await axios.post(`${AI_SERVICE_URL}/parse-sale`, {
-            text: textContent
+            message: textContent
         });
         return response.data;
     } catch (error) {

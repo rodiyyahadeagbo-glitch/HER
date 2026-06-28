@@ -46,7 +46,7 @@ export async function handleIncomingMessage(sock, senderNumber, messageText) {
         try {
             const aiResult = await parseSaleWithAI(textToAnalyze);
             
-            // Insert into the "sales" table exactly matching your schema
+            // Insert into the "sales" table exactly as requested
             await supabase.from('sales').insert([
                 {
                     trader_phone: senderNumber,
