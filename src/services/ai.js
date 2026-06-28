@@ -7,17 +7,27 @@ dotenv.config();
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'https://lumira-9hoj.onrender.com';
 
 /**
- * Sends message text to the Lumira AI to verify if a payment alert is real or fake
+ * Sends message text and optional image data to Lumira AI to verify if a payment alert is real or fake
  * @param {string} textContent - The raw message from WhatsApp
+ * @param {string|null} base64Image - Optional base64 string of the receipt screenshot
  * @returns {Promise<object>} - The AI classification result
  */
-export async function verifyAlertWithAI(textContent) {
+export async function verifyAlertWithAI(textContent, base64Image = null) {
     try {
-        console.log(` [AI SERVICE]: Routing text to /verify-alert...`);
-        const response = await axios.post(`${AI_SERVICE_URL}/verify-alert`, {
-            alert_text: textContent
-        });
-        return response.data; // This returns whatever JSON our AI engineer structured
+        console.log(`🚀 [AI SERVICE]: Routing request to /verify-alert...`);
+        
+        // 1. Set up the body payload with required text key
+        const payload = {
+            alert_text: textContent || ".check"
+        };
+
+        // 2. Safely attach the base64 image data under the key 'image' if it exists
+        if (base64Image) {
+            payload.image = base64Image;
+        }
+
+        const response = await axios.post(`${AI_SERVICE_URL}/verify-alert`, payload);
+        return response.data; // Returns the structured JSON verdict from the AI engineer
     } catch (error) {
         console.error('❌ AI Service Verification Error:', error.message);
         throw error;
@@ -31,7 +41,7 @@ export async function verifyAlertWithAI(textContent) {
  */
 export async function parseSaleWithAI(textContent) {
     try {
-        console.log(` [AI SERVICE]: Routing text to /parse-sale...`);
+        console.log(`📦 [AI SERVICE]: Routing text to /parse-sale...`);
         const response = await axios.post(`${AI_SERVICE_URL}/parse-sale`, {
             message: textContent
         });
